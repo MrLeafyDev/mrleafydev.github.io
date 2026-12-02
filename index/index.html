@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MrLeafy — Roblox Game Developer | Creator of Dino Simulator</title>
+    <meta name="description" content="MrLeafy is an independent Roblox game developer and creator of Dino Simulator. Follow the development journey on YouTube.">
+    <meta name="keywords" content="MrLeafy, MrLeafyDev, Dino Simulator, Roblox developer, game development, Roblox game, dinosaur game, indie developer, Roblox devlog">
+    <meta name="author" content="MrLeafy">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="MrLeafy — Creator of Dino Simulator">
+    <meta property="og:description" content="Independent Roblox developer building Dino Simulator. Watch the full dev journey on YouTube!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mrleafydev.github.io">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MrLeafy — Dino Simulator Developer">
+    <meta name="twitter:description" content="Roblox game developer creating Dino Simulator. Join the journey!">
+    
+    <!-- Schema.org — Person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "MrLeafy",
+      "alternateName": ["MrLeafyDev", "Mr Leafy"],
+      "jobTitle": "Roblox Game Developer",
+      "description": "Independent game developer and creator of Dino Simulator, a Roblox dinosaur collection game",
+      "url": "https://mrleafydev.github.io",
+      "sameAs": [
+        "https://www.youtube.com/@MrLeafyDev"
+      ],
+      "knowsAbout": [
+        "Roblox Development",
+        "Game Design",
+        "Lua Programming",
+        "3D Modeling"
+      ]
+    }
+    </script>
+    
+    <!-- Schema.org — VideoGame (Coming Soon) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Dino Simulator",
+      "description": "Collect, hatch, and battle dinosaurs in this Roblox adventure game — coming soon!",
+      "genre": ["Simulation", "Adventure", "Collection"],
+      "gamePlatform": "Roblox",
+      "developer": {
+        "@type": "Person",
+        "name": "MrLeafy"
+      },
+      "gameStatus": "ComingSoon"
+    }
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1040 50%, #2d1b69 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(48, 200, 96, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%);
+        }
+        
+        .hero-content { position: relative; z-index: 1; }
+        
+        .avatar {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #30c860, #8a2be2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px;
+            margin: 0 auto 30px;
+            box-shadow: 0 0 60px rgba(48, 200, 96, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #30c860, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle { font-size: 1.5rem; color: #b8c5d6; margin-bottom: 10px; }
+        
+        .status-badge {
+            display: inline-block;
+            background: rgba(48, 200, 96, 0.15);
+            border: 1px solid rgba(48, 200, 96, 0.4);
+            color: #30c860;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #8892a4;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Game Showcase */
+        .game-showcase { padding: 100px 0; background: rgba(0, 0, 0, 0.3); }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #30c860, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .game-title { font-size: 2rem; margin-bottom: 20px; color: #30c860; }
+        
+        .game-description {
+            font-size: 1.1rem;
+            color: #b8c5d6;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .coming-soon-banner {
+            display: inline-block;
+            background: linear-gradient(135deg, #30c860, #8a2be2);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background: rgba(48, 200, 96, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature-icon { font-size: 2rem; margin-bottom: 10px; }
+        .feature-title { font-weight: 700; margin-bottom: 5px; }
+        .feature-desc { font-size: 0.9rem; color: #8892a4; }
+        
+        /* Social */
+        .social-section { padding: 100px 0; }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .social-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(48, 200, 96, 0.3);
+        }
+        
+        .social-icon { font-size: 3rem; margin-bottom: 15px; }
+        .social-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 5px; }
+        .social-handle { color: #8892a4; font-size: 0.9rem; }
+        
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #8892a4;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .btn-group { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="avatar">🦖</div>
+                <h1>MrLeafy</h1>
+                <p class="subtitle">Roblox Game Developer</p>
+                <div class="status-badge">🎮 DINO SIMULATOR — IN DEVELOPMENT</div>
+                <p class="tagline">
+                    Building a dinosaur collection adventure on Roblox. 
+                    Watch the full development journey on YouTube — from first line of code to launch!
+                </p>
+                <div class="btn-group">
+                    <a href="https://www.youtube.com/@MrLeafyDev" class="btn btn-primary" target="_blank" rel="noopener">
+                        📺 Subscribe on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Game Showcase -->
+    <section class="game-showcase">
+        <div class="container">
+            <h2 class="section-title">My Game</h2>
+            <div class="game-card">
+                <div class="coming-soon-banner">🚀 COMING SOON</div>
+                <h3 class="game-title">🦕 Dino Simulator</h3>
+                <p class="game-description">
+                    A Roblox adventure where you collect, hatch, and battle dinosaurs. 
+                    Explore secret locations, defeat epic bosses, and build the ultimate dinosaur collection. 
+                    Follow the development on YouTube to see it come to life!
+                </p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🥚</div>
+                        <div class="feature-title">Hatch Eggs</div>
+                        <div class="feature-desc">Discover rare dinosaurs</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚔️</div>
+                        <div class="feature-title">Battle Bosses</div>
+                        <div class="feature-desc">Epic fights & rewards</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-title">Explore</div>
+                        <div class="feature-desc">Secret locations</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎁</div>
+                        <div class="feature-title">Daily Rewards</div>
+                        <div class="feature-desc">Free gifts every day</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social -->
+    <section class="social-section">
+        <div class="container">
+            <h2 class="section-title">Follow the Journey</h2>
+            <div class="social-grid">
+                <a href="https://www.youtube.com/@MrLeafyDev" class="social-card" target="_blank" rel="noopener">
+                    <div class="social-icon">📺</div>
+                    <div class="social-name">YouTube</div>
+                    <div class="social-handle">@MrLeafyDev</div>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MrLeafy. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Independent Roblox Developer | Creator of Dino Simulator
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
